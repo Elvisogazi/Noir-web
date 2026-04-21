@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NOIR — A Bar Above</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">NOIR</a>
+    <ul class="nav-links">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#reserve">Reserve</a></li>
+    </ul>
+    <button class="nav-cta" onclick="scrollTo('#reserve')">Book a Table</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#menu" onclick="closeMobileNav()">Menu</a>
+    <a href="#events" onclick="closeMobileNav()">Events</a>
+    <a href="#reserve" onclick="closeMobileNav()">Reserve</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grain"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Est. 2019 · Downtown</p>
+      <h1 class="hero-title">Where the<br><em>night</em> begins.</h1>
+      <p class="hero-sub">Craft cocktails. Curated music. No compromise.</p>
+      <div class="hero-actions">
+        <a href="#reserve" class="btn btn-primary">Reserve a Table</a>
+        <a href="#menu" class="btn btn-ghost">Explore the Menu</a>
+      </div>
+    </div>
+    <div class="hero-hours">
+      <div class="hours-item"><span>MON–THU</span><strong>5 PM – 1 AM</strong></div>
+      <div class="hours-divider"></div>
+      <div class="hours-item"><span>FRI–SAT</span><strong>5 PM – 3 AM</strong></div>
+      <div class="hours-divider"></div>
+      <div class="hours-item"><span>SUN</span><strong>6 PM – 12 AM</strong></div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>Craft Cocktails</span><span class="dot">◆</span>
+      <span>Live Music</span><span class="dot">◆</span>
+      <span>Premium Spirits</span><span class="dot">◆</span>
+      <span>Late Nights</span><span class="dot">◆</span>
+      <span>Small Plates</span><span class="dot">◆</span>
+      <span>Craft Cocktails</span><span class="dot">◆</span>
+      <span>Live Music</span><span class="dot">◆</span>
+      <span>Premium Spirits</span><span class="dot">◆</span>
+      <span>Late Nights</span><span class="dot">◆</span>
+      <span>Small Plates</span><span class="dot">◆</span>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <section id="menu">
+    <div class="section-header">
+      <span class="section-tag">The Craft</span>
+      <h2>Our Menu</h2>
+      <p>Every glass tells a story. Locally sourced, meticulously made.</p>
+    </div>
+
+    <div class="menu-tabs" id="menuTabs"></div>
+    <div class="menu-grid" id="menuGrid">
+      <div class="menu-loading">Loading menu…</div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events">
+    <div class="events-inner">
+      <div class="section-header light">
+        <span class="section-tag">What's On</span>
+        <h2>Upcoming Events</h2>
+      </div>
+      <div class="events-list" id="eventsList">
+        <div class="menu-loading">Loading events…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESERVE -->
+  <section id="reserve">
+    <div class="reserve-inner">
+      <div class="reserve-info">
+        <span class="section-tag">Find Us</span>
+        <h2>Come In</h2>
+        <div class="info-block">
+          <h4>Address</h4>
+          <p>12 Black Amber Lane<br>Downtown District</p>
+        </div>
+        <div class="info-block">
+          <h4>Phone</h4>
+          <p>+1 (555) 204-0931</p>
+        </div>
+        <div class="info-block">
+          <h4>Hours</h4>
+          <p>Mon–Thu 5 PM – 1 AM<br>Fri–Sat 5 PM – 3 AM<br>Sun 6 PM – Midnight</p>
+        </div>
+      </div>
+
+      <div class="reserve-form-wrap">
+        <span class="section-tag">Reservations</span>
+        <h2>Book a Table</h2>
+        <form id="reservationForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Doe" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+              <label for="time">Time</label>
+              <select id="time" name="time" required>
+                <option value="">Select time</option>
+                <option>5:00 PM</option>
+                <option>6:00 PM</option>
+                <option>7:00 PM</option>
+                <option>8:00 PM</option>
+                <option>9:00 PM</option>
+                <option>10:00 PM</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="guests">Guests</label>
+              <select id="guests" name="guests" required>
+                <option value="">Select</option>
+                <option>1</option><option>2</option><option>3</option>
+                <option>4</option><option>5</option><option>6+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="notes">Special Requests <span>(optional)</span></label>
+            <textarea id="notes" name="notes" rows="3" placeholder="Allergies, occasion, seating preference…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary full-width" id="submitBtn">
+            <span id="btnText">Confirm Reservation</span>
+          </button>
+          <div id="formMessage" class="form-message"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">NOIR</div>
+      <p class="footer-tagline">Drink well. Stay late. Come back.</p>
+      <div class="footer-links">
+        <a href="#menu">Menu</a>
+        <a href="#events">Events</a>
+        <a href="#reserve">Reserve</a>
+      </div>
+      <p class="footer-copy">© 2026 Noir Bar. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
